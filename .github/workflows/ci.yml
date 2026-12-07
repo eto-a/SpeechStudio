@@ -1,4 +1,4 @@
-﻿name: Windows CI
+name: Windows CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -9,7 +9,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure Visual Studio
         run: |
           $vs = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
