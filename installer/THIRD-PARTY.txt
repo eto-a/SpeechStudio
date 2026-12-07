@@ -1,0 +1,34 @@
+Components used by Note with GigaAM
+
+GigaAM v4 CTC — Copyright (c) 2026 Giga. MIT.
+Source: https://huggingface.co/ai-sage/GigaAM-v4/tree/5b81216afa29c8b5a1a3e64c424c8416e18c1e5b
+The locally exported graphs use the original model weights.
+GigaAM v4 RNN-T uses official revision 9fe3ebf50c9e0cce5eed60d546938632238b6a96.
+Source: https://huggingface.co/ai-sage/GigaAM-v4/tree/9fe3ebf50c9e0cce5eed60d546938632238b6a96
+On-demand FP32 conversion: https://huggingface.co/ai-babai/gigaam-v4-onnx/tree/b383b237364db47ff2e0682cde51be5396c97b7b/rnnt/fp32
+See models/gigaam-v4-rnnt-onnx/GigaAM-LICENSE.txt.
+See models/gigaam-v4-onnx/GigaAM-LICENSE.txt.
+
+Symphonia 0.5.5 — MPL-2.0. The distributed libraries are unmodified.
+Source: https://github.com/pdeljanov/Symphonia/tree/6d533f26150953a882a6a111ebd13f0abf7129d5
+License: https://www.mozilla.org/MPL/2.0/
+
+egui and eframe — MIT or Apache-2.0.
+Source: https://github.com/emilk/egui/tree/0.31.1
+
+ort — MIT or Apache-2.0.
+Source: https://github.com/pykeio/ort
+ONNX Runtime — MIT. https://github.com/microsoft/onnxruntime
+Microsoft DirectML Redistributable. https://github.com/microsoft/DirectML
+printpdf — MIT. https://github.com/fschutt/printpdf
+
+Rodio — MIT or Apache-2.0. https://github.com/RustAudio/rodio
+RFD — MIT. https://github.com/PolyMeilex/rfd
+
+DM Sans and Manrope — SIL Open Font License 1.1.
+See the individual *-OFL.txt files. DM Sans and Manrope were
+instantiated at fixed weights and are embedded under the Studio font names.
+Sources: https://github.com/google/fonts/tree/main/ofl
+
+Microsoft Visual C++ Redistributable is deployed app-local.
+FFmpeg is optional and is not included in the installer.

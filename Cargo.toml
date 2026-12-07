@@ -1,0 +1,29 @@
+[package]
+name = "speech-studio"
+version = "0.8.14"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/eto-a/SpeechStudio"
+description = "Offline audio and video transcription for Windows with GigaAM"
+publish = false
+
+[dependencies]
+hmac-sha256 = "1"
+anyhow = "1.0"
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow", "accesskit"] }
+hound = "3.5"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+base64 = "0.22"
+printpdf = { version = "=0.8.2", default-features = false }
+ttf-parser = "0.25"
+ort = { version = "=2.0.0-rc.12", features = ["directml"] }
+rfd = { version = "0.15", default-features = false }
+rodio = { version = "0.20", default-features = false, features = ["wav"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "alac", "flac", "isomp4", "mp3", "ogg", "vorbis"] }
+msi = "0.11.1"
+cab = "0.6.0"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_Media_MediaFoundation", "Win32_System_Com", "Win32_System_ApplicationInstallationAndServicing", "Win32_UI_WindowsAndMessaging"] }

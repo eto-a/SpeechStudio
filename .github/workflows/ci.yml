@@ -1,0 +1,37 @@
+﻿name: Windows CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Visual Studio
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $vs | Out-File "$env:RUNNER_TEMP/vs-path"
+      - name: Build, test and package
+        run: |
+          $vs = Get-Content "$env:RUNNER_TEMP/vs-path"
+          & "$vs/Common7/Tools/Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          rustup update stable --no-self-update
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustup default stable
+          cargo fmt --all -- --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet tool install wix --version 5.0.2 --tool-path .local/build-tools/wix
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./installer/build.ps1
+          $env:PATH = "$pwd/target/release;$pwd/target/release/build;$env:PATH"
+          cargo test --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            dist/*.msi
+            dist/*.sha256
+          if-no-files-found: error

@@ -1,0 +1,22 @@
+﻿name: Ошибка
+description: Сообщить о воспроизводимой проблеме
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия приложения и Windows
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги для воспроизведения
+      description: Для ошибок распознавания укажите модель и CPU или DirectML.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Ожидаемый и фактический результат
+    validations:
+      required: true

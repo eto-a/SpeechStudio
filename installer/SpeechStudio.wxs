@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Note with GigaAM" Manufacturer="Speech Studio" Version="0.8.14"
+           Language="1049" Codepage="1251" Scope="perUser" InstallerVersion="500"
+           UpgradeCode="1342C5D8-69D8-4327-9811-B2805D787BE8">
+    <MajorUpgrade DowngradeErrorMessage="На компьютере уже установлена более новая версия студии." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="none" />
+    <Icon Id="StudioIcon" SourceFile="$(var.ProjectDir)\installer\studio.ico" />
+    <Property Id="ARPPRODUCTICON" Value="StudioIcon" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="LocalPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="SpeechStudio" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="StartMenu" Name="Note with GigaAM" />
+    </StandardDirectory>
+
+    <ComponentGroup Id="Installation">
+      <Component Id="Program" Directory="INSTALLFOLDER" Guid="13A74BF5-D29B-432D-AD54-BEE21052F684">
+        <File Id="Exe" Source="$(var.ProjectDir)\target\release\speech-studio.exe" />
+        <File Source="$(var.ProjectDir)\installer\installed.txt" />
+        <File Source="$(var.ProjectDir)\installer\studio.ico" />
+        <File Source="$(var.ProjectDir)\installer\THIRD-PARTY.txt" />
+        <File Source="$(var.ProjectDir)\LICENSE" />
+        <File Source="$(var.ProjectDir)\NOTICE" />
+        <File Source="$(var.ProjectDir)\assets\GigaAM-LICENSE.txt" />
+        <File Source="$(var.ProjectDir)\assets\caldera\dmsans-OFL.txt" />
+        <File Source="$(var.ProjectDir)\assets\caldera\manrope-OFL.txt" />
+        <File Source="$(var.DirectML)" />
+        <File Source="$(var.CrtDir)\msvcp140.dll" />
+        <File Source="$(var.CrtDir)\msvcp140_1.dll" />
+        <File Source="$(var.CrtDir)\vcruntime140.dll" />
+        <File Source="$(var.CrtDir)\vcruntime140_1.dll" />
+        <RegistryValue Root="HKCU" Key="Software\SpeechStudio" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="Shortcut" Directory="StartMenu" Guid="E4D7B5D9-DE21-46E4-8562-402BC70E2A35">
+        <Shortcut Id="LaunchStudio" Name="Note with GigaAM" Description="Расшифровка аудио и видео"
+                  Target="[#Exe]" WorkingDirectory="INSTALLFOLDER" Icon="StudioIcon" />
+        <RemoveFolder Id="RemoveStartMenu" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\SpeechStudio" Name="Shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+    <Feature Id="Studio" Title="Note with GigaAM" Level="1"><ComponentGroupRef Id="Installation" /></Feature>
+  </Package>
+</Wix>
