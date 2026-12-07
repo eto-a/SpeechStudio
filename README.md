@@ -1,4 +1,4 @@
-﻿# Note with GigaAM
+# Note with GigaAM
 
 **Аудио и видео в редактируемый текст на Windows.** Откройте запись, нажмите на фразу, чтобы послушать её в контексте, и сохраните расшифровку или субтитры. Распознавание выполняется на компьютере. Интернет нужен для загрузки модели.
 
@@ -6,7 +6,7 @@
 [![Релиз](https://img.shields.io/github/v/release/eto-a/SpeechStudio)](https://github.com/eto-a/SpeechStudio/releases/latest)
 [![Лицензия](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-[Скачать для Windows x64](https://github.com/eto-a/SpeechStudio/releases/latest) · [Сборка и участие](CONTRIBUTING.md) · [Модели и экспорт](docs/models.md) · [Сообщить об ошибке](https://github.com/eto-a/SpeechStudio/issues/new/choose)
+[Сайт проекта](https://eto-a.github.io/SpeechStudio/) · [Скачать для Windows x64](https://github.com/eto-a/SpeechStudio/releases/latest) · [Сборка и участие](CONTRIBUTING.md) · [Модели и экспорт](docs/models.md) · [Сообщить об ошибке](https://github.com/eto-a/SpeechStudio/issues/new/choose)
 
 ![Редактор демонстрационной записи с плеером, поиском и фразами с таймкодами](docs/editor.png)
 

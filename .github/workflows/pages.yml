@@ -1,0 +1,47 @@
+﻿name: Publish project website
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'docs/editor.png', 'installer/studio.ico', '.github/workflows/pages.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Assemble website with latest installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp docs/editor.png installer/studio.ico site/
+          gh release view --json assets,tagName > "$RUNNER_TEMP/release.json"
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          release = json.loads((Path(os.environ["RUNNER_TEMP"]) / "release.json").read_text())
+          asset, = [a for a in release["assets"] if a["name"].endswith("-x64.msi")]
+          path = Path("site/index.html")
+          html = re.sub(r'https://github.com/eto-a/SpeechStudio/releases/download/[^"]+', lambda _: asset["url"], path.read_text(encoding="utf-8-sig"))
+          version = release["tagName"].removeprefix("v")
+          path.write_text(re.sub(r'Версия [\d.]+', lambda _: "Версия " + version, html), encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
