@@ -1,8 +1,8 @@
-﻿name: Publish project website
+name: Publish project website
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'docs/editor.png', 'installer/studio.ico', '.github/workflows/pages.yml']
+    paths: ['site/**', 'assets/caldera/*', 'docs/editor.png', 'installer/studio.ico', '.github/workflows/pages.yml']
   release:
     types: [published]
   workflow_dispatch:
@@ -29,6 +29,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp docs/editor.png installer/studio.ico site/
+          mkdir -p site/fonts
+          cp assets/caldera/{StudioSans.ttf,StudioBody.ttf,StudioBody-Semibold.ttf,dmsans-OFL.txt,manrope-OFL.txt} site/fonts/
           gh release view --json assets,tagName > "$RUNNER_TEMP/release.json"
           python - <<'PY'
           import json, os, re
