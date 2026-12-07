@@ -1,4 +1,4 @@
-﻿name: Windows CI
+name: Windows CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           ./installer/build.ps1
           $env:PATH = "$pwd/target/release;$pwd/target/release/build;$env:PATH"
           cargo test --release --locked
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-x64
           path: |
