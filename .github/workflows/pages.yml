@@ -42,7 +42,7 @@ jobs:
           version = release["tagName"].removeprefix("v")
           path.write_text(re.sub(r'Версия [\d.]+', lambda _: "Версия " + version, html), encoding="utf-8")
           PY
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
